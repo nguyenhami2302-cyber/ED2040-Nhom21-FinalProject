@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cảnh báo học vụ sớm – Nhóm 21</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #fcfcfb; --surface: #ffffff; --sidebar: #f1f4f9; --border: #e2e4e9; --grid: #ececea;
+  --text: #121212; --text-2: #52514e; --muted: #7d7c77;
+  --primary: #2a78d6; --primary-hover: #1f63b5; --primary-soft: #e8f1fc; --primary-ink: #1d4f91;
+  --series-1: #2a78d6; --critical: #d03b3b;
+  --danger-ink: #b42323; --danger-bg: #fdeeee; --ok-ink: #17721b; --ok-bg: #eaf6ea;
+  --warn-ink: #7a5200; --warn-bg: #fff5dc; --chip: #eef1f5; --row-hover: #f6f8fb;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #1a1a19; --surface: #222221; --sidebar: #202123; --border: #36363a; --grid: #2e2e2c;
+    --text: #f0efec; --text-2: #c3c2b7; --muted: #8f8e86;
+    --primary: #3987e5; --primary-hover: #5a9cec; --primary-soft: #1f2d40; --primary-ink: #a9cbf5;
+    --series-1: #3987e5; --critical: #d03b3b;
+    --danger-ink: #ff9b9b; --danger-bg: #3a2222; --ok-ink: #8fd68f; --ok-bg: #1f3320;
+    --warn-ink: #f3cf7a; --warn-bg: #3a3020; --chip: #2d2f33; --row-hover: #26272a;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--primary); }
+
+.app { display: grid; grid-template-columns: 284px minmax(0, 1fr); min-height: 100vh; }
+.sidebar { background: var(--sidebar); border-right: 1px solid var(--border); padding: 26px 20px 20px;
+  position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; gap: 22px; }
+.brand h1 { font-size: 21px; line-height: 1.25; margin: 0 0 6px; }
+.brand p { margin: 0; color: var(--muted); font-size: 13px; }
+.label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 8px; }
+.role-card { display: block; width: 100%; text-align: left; border: 1px solid var(--border); background: var(--surface);
+  border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; cursor: pointer; }
+.role-card b { display: block; font-weight: 600; }
+.role-card span { color: var(--muted); font-size: 12.5px; }
+.role-card[aria-pressed="true"] { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); background: var(--primary-soft); }
+.nav-item { display: block; padding: 8px 12px; border-radius: 8px; color: var(--text); text-decoration: none; margin-bottom: 2px; }
+.nav-item:hover { background: var(--row-hover); }
+.nav-item[aria-current="page"] { background: var(--primary); color: #fff; font-weight: 600; }
+details.rules { border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+details.rules summary { padding: 10px 12px; cursor: pointer; font-weight: 600; }
+details.rules div { padding: 0 12px 10px; font-size: 13px; color: var(--text-2); }
+details.rules p { margin: 0 0 8px; }
+.side-foot { margin-top: auto; font-size: 12.5px; color: var(--muted); }
+.side-foot p { margin: 4px 0; }
+
+main { padding: 30px 40px 64px; width: 100%; max-width: 1240px; }
+.page-h h2 { font-size: 30px; line-height: 1.2; margin: 0 0 6px; letter-spacing: -.01em; }
+.page-h .sub { margin: 0 0 18px; color: var(--text-2); }
+.page-h { margin-bottom: 18px; }
+h3 { font-size: 18px; margin: 0 0 10px; }
+.caption { color: var(--muted); font-size: 13px; margin: 8px 0; }
+.section { margin-top: 28px; }
+
+.alert { border-radius: 10px; padding: 11px 14px; margin-bottom: 14px; display: flex; gap: 10px; align-items: flex-start; }
+.alert .msg { flex: 1; }
+.alert .x { background: none; border: 0; cursor: pointer; font-size: 18px; line-height: 1; color: inherit; opacity: .6; }
+.alert-success { background: var(--ok-bg); color: var(--ok-ink); }
+.alert-error { background: var(--danger-bg); color: var(--danger-ink); }
+.alert-warning { background: var(--warn-bg); color: var(--warn-ink); }
+.alert-info { background: var(--primary-soft); color: var(--primary-ink); }
+
+.btn { border: 1px solid var(--border); background: var(--surface); border-radius: 8px; padding: 8px 14px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+.btn:hover { border-color: var(--primary); color: var(--primary); }
+.btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
+.btn-primary:hover { background: var(--primary-hover); color: #fff; }
+.btn-danger:hover { border-color: var(--critical); color: var(--critical); }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: flex-end; margin-bottom: 6px; }
+.fgroup .label { margin-bottom: 6px; }
+.fchips { display: flex; flex-wrap: wrap; gap: 6px; }
+.fchip { border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 4px 12px; cursor: pointer; font-size: 13px; }
+.fchip[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: #fff; }
+select, input[type="text"], input[type="search"] { border: 1px solid var(--border); background: var(--surface); border-radius: 8px; padding: 8px 11px; min-height: 38px; }
+select:focus, input:focus, button:focus-visible, a:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+
+.table-wrap { border: 1px solid var(--border); border-radius: 10px; overflow: auto; max-height: 560px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th { position: sticky; top: 0; z-index: 1; background: var(--sidebar); text-align: left; font-weight: 600; color: var(--text-2);
+  border-bottom: 1px solid var(--border); white-space: nowrap; padding: 0; }
+th > span { display: block; padding: 9px 10px; }
+th.num > span { text-align: right; }
+th button { all: unset; display: block; width: 100%; box-sizing: border-box; padding: 9px 10px; cursor: pointer; }
+th.num button { text-align: right; }
+td { padding: 8px 10px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+tbody tr:hover { background: var(--row-hover); }
+tbody tr:last-child td { border-bottom: 0; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+td.empty { text-align: center; color: var(--muted); padding: 22px; }
+.badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12.5px; margin-right: 4px; }
+.b-warn { background: var(--danger-bg); color: var(--danger-ink); }
+.b-ok { background: var(--ok-bg); color: var(--ok-ink); }
+.b-chip { background: var(--chip); color: var(--text-2); }
+
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.metric { border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; background: var(--surface); }
+.metric .lbl { font-size: 13px; color: var(--text-2); display: flex; gap: 6px; align-items: center; }
+.metric .val { font-size: 30px; font-weight: 600; line-height: 1.2; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.help { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--muted);
+  color: var(--muted); font-size: 11px; cursor: help; }
+
+.charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 22px; }
+.card { border: 1px solid var(--border); border-radius: 12px; padding: 16px 16px 10px; background: var(--surface); }
+.card h3 { font-size: 16px; }
+.legend { display: flex; gap: 16px; font-size: 12.5px; color: var(--text-2); margin-bottom: 4px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+svg.chart { width: 100%; height: auto; display: block; }
+.ch-axis { fill: var(--muted); font-size: 11px; }
+.ch-val { fill: var(--text-2); font-size: 11.5px; font-weight: 600; }
+.ch-grid { stroke: var(--grid); stroke-width: 1; }
+.ch-base { stroke: var(--border); stroke-width: 1; }
+.ch-ref { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 4; }
+.fill-blue { fill: var(--series-1); } .fill-red { fill: var(--critical); }
+.bar-g:hover .bar { opacity: .82; }
+.sw-blue { background: var(--series-1); } .sw-red { background: var(--critical); }
+
+.form-grid { display: grid; gap: 14px 16px; margin-bottom: 14px; }
+.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.field label { display: block; font-weight: 500; margin-bottom: 5px; }
+.field input { width: 100%; }
+.field .hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.field input.invalid { border-color: var(--critical); box-shadow: inset 0 0 0 1px var(--critical); }
+.err { color: var(--danger-ink); background: var(--danger-bg); border-radius: 6px; padding: 6px 9px; font-size: 13px; margin-top: 6px; }
+.preview { border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; background: var(--surface); margin-top: 4px; }
+.preview .metrics { margin-top: 8px; }
+.preview .metric { border: 0; padding: 4px 0; background: none; }
+.panel { border: 1px solid var(--border); border-radius: 10px; background: var(--surface); margin-top: 22px; }
+.panel > summary { padding: 12px 16px; cursor: pointer; font-weight: 600; }
+.panel .inner { padding: 0 16px 16px; }
+.cols3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.box { border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; background: var(--surface); }
+.picker { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 12px; margin-bottom: 18px; }
+.picker select, .picker input { width: 100%; }
+.check { display: flex; gap: 8px; align-items: center; margin: 8px 0 12px; }
+.search-box { width: 100%; font-size: 16px; padding: 11px 14px; }
+ul.errs { margin: 8px 0 0; padding-left: 20px; }
+
+#tooltip { position: fixed; z-index: 50; pointer-events: none; background: var(--text); color: var(--bg); padding: 6px 10px;
+  border-radius: 6px; font-size: 12.5px; max-width: 280px; opacity: 0; transition: opacity .08s; }
+#tooltip.on { opacity: 1; }
+
+@media (max-width: 1000px) { .charts, .cols3 { grid-template-columns: 1fr; } .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .ch-axis { font-size: 17px; } .ch-val { font-size: 18px; }
+  .sidebar { position: static; height: auto; padding: 18px 16px; gap: 14px; }
+  .roles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .role-card { margin: 0; }
+  nav.nav { display: flex; flex-wrap: wrap; gap: 6px; }
+  .nav-item { border: 1px solid var(--border); background: var(--surface); }
+  .side-foot { display: none; }
+  main { padding: 20px 16px 48px; }
+  .page-h h2 { font-size: 24px; }
+  .g3, .g4, .picker { grid-template-columns: 1fr; }
+}
+@media print { .sidebar, .actions, .panel { display: none; } .app { display: block; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <h1>🎓 Cảnh báo học vụ sớm</h1>
+      <p>Nhóm 21 · Kỹ thuật lập trình ứng dụng Python</p>
+    </div>
+    <div>
+      <div class="label">Vai trò</div>
+      <div class="roles" id="roles"></div>
+    </div>
+    <div>
+      <div class="label">Chức năng</div>
+      <nav class="nav" id="nav"></nav>
+    </div>
+    <details class="rules">
+      <summary>📐 Quy tắc đang áp dụng</summary>
+      <div id="rules"></div>
+    </details>
+    <div class="side-foot">
+      <p id="storage-note"></p>
+      <p>Hà Mi · Tố Uyên · Quỳnh Phương</p>
+    </div>
+  </aside>
+  <main>
+    <div id="flash" aria-live="polite"></div>
+    <div id="page"></div>
+  </main>
+</div>
+<div id="tooltip" role="tooltip"></div>
+
+<script>
+'use strict';
+
+/* =====================================================================
+   CẤU HÌNH NGHIỆP VỤ — theo Kế hoạch triển khai dự án Nhóm 21
+   Sửa các số dưới đây là toàn bộ trang tự cập nhật theo.   (CUSTOMIZABLE)
+   ===================================================================== */
+const CONFIG = {
+  TRONG_SO: { diem_chuyen_can: 0.1, diem_giua_ky: 0.3, diem_cuoi_ky: 0.6 }, // CC 10% + GK 30% + CK 60%
+  THANG_XEP_LOAI: [[8.0, 'Giỏi'], [6.5, 'Khá'], [5.0, 'Trung bình'], [0.0, 'Yếu']],
+  NGUONG_DAT: 5.0,        // kế hoạch chưa ghi điểm đạt -> đề xuất 5.0
+  TONG_SO_BUOI: 15,       // kế hoạch chưa ghi tổng số buổi -> đề xuất 15
+  NGUONG_CANH_BAO: { diem_tong_ket_duoi: 4.0, ti_le_vang_vuot: 0.20 }, // điểm < 4.0 HOẶC vắng > 20%
+  DIEM_MIN: 0, DIEM_MAX: 10,
+  MA_SO_PATTERN: /^[A-Z0-9_-]{1,20}$/,
+  HO_TEN_MAX: 100, LOP_MAX: 20,
+};
+const STORAGE_KEY = 'nhom21_canh_bao_hoc_vu_v1';
+
+const FIELD_LABELS = {
+  ma_so: 'Mã số', ho_ten: 'Họ tên', lop: 'Lớp', diem_chuyen_can: 'Điểm chuyên cần',
+  diem_giua_ky: 'Điểm giữa kỳ', diem_cuoi_ky: 'Điểm cuối kỳ', so_buoi_vang: 'Số buổi vắng',
+};
+const FIELDS = Object.keys(FIELD_LABELS);
+const SCORE_FIELDS = ['diem_chuyen_can', 'diem_giua_ky', 'diem_cuoi_ky'];
+const XEP_LOAI_ORDER = CONFIG.THANG_XEP_LOAI.map(x => x[1]);
+const CHUA_XAC_DINH = 'Chưa xác định';
+
+// Dữ liệu mẫu 40 học sinh (giống hệt data/students.csv của bản Python)
+const SAMPLE = [
+  ["SV001", "Nguyễn Văn An", "CNTT01", 8.5, 7.0, 8.0, 1],
+  ["SV002", "Trần Thị Bình", "CNTT01", 9.0, 8.5, 9.2, 0],
+  ["SV003", "Lê Hoàng Cường", "CNTT02", 4.5, 5.0, 3.0, 6],
+  ["SV004", "Phạm Minh Đức", "CNTT01", 10.0, 9.5, 9.5, 0],
+  ["SV005", "Hoàng Thị Lan", "CNTT02", 9.5, 9.0, 9.0, 0],
+  ["SV006", "Vũ Quốc Huy", "KTPM01", 7.0, 6.5, 7.0, 2],
+  ["SV007", "Đặng Thu Hà", "KTPM01", 8.0, 8.0, 8.0, 1],
+  ["SV008", "Bùi Văn Hùng", "KTPM02", 3.0, 2.5, 2.0, 9],
+  ["SV009", "Đỗ Thị Mai", "KTPM02", 6.0, 5.5, 6.0, 3],
+  ["SV010", "Ngô Thanh Tùng", "CNTT01", 8.0, 5.0, 2.5, 1],
+  ["SV011", "Dương Ngọc Ánh", "CNTT02", 8.0, 8.5, 9.0, 4],
+  ["SV012", "Lý Gia Bảo", "KTPM01", 5.0, 5.0, 5.0, 3],
+  ["SV013", "Trịnh Văn Khoa", "KTPM01", 4.0, 4.0, 4.0, 2],
+  ["SV014", "Mai Phương Linh", "CNTT02", 9.0, 9.5, 9.5, 0],
+  ["SV015", "Hồ Đức Nam", "KTPM02", 6.5, 4.0, 4.5, 2],
+  ["SV016", "Phan Thị Ngọc", "CNTT01", 7.5, 7.0, 7.5, 1],
+  ["SV017", "Tô Minh Quân", "CNTT02", 8.0, 6.0, 6.5, 2],
+  ["SV018", "Lâm Thị Quyên", "KTPM01", 8.5, 8.0, 7.5, 0],
+  ["SV019", "Cao Văn Sơn", "KTPM02", 5.5, 4.5, 3.0, 7],
+  ["SV020", "Đinh Thị Thảo", "CNTT01", 9.5, 8.5, 8.0, 0],
+  ["SV021", "Kiều Văn Thắng", "CNTT02", 6.0, 6.5, 7.0, 3],
+  ["SV022", "Lương Thị Thu", "KTPM01", 7.0, 7.5, 8.0, 1],
+  ["SV023", "Tạ Quang Vinh", "KTPM02", 2.0, 3.0, 4.5, 10],
+  ["SV024", "Châu Ngọc Xuân", "CNTT01", 8.0, 7.5, 6.5, 2],
+  ["SV025", "Hà Minh Tuấn", "CNTT02", 5.0, 4.0, 3.75, 2],
+  ["SV026", "Nguyễn Thị Yến", "KTPM01", 10.0, 10.0, 10.0, 0],
+  ["SV027", "Trần Đức Anh", "KTPM02", 7.5, 6.0, 5.5, 3],
+  ["SV028", "Lê Thị Diệu", "CNTT01", 6.0, 5.0, 4.8, 2],
+  ["SV029", "Phạm Văn Giang", "CNTT02", 8.5, 9.0, 8.5, 1],
+  ["SV030", "Hoàng Văn Hiếu", "KTPM01", 7.0, 8.0, 8.0, 6],
+  ["SV031", "Vũ Thị Kim", "KTPM02", 9.0, 8.0, 8.0, 0],
+  ["SV032", "Đặng Văn Lộc", "CNTT01", 4.5, 6.0, 6.5, 5],
+  ["SV033", "Bùi Thị Minh", "CNTT02", 7.5, 7.0, 7.0, 2],
+  ["SV034", "Đỗ Hữu Nghĩa", "KTPM01", 6.5, 5.5, 5.0, 4],
+  ["SV035", "Ngô Thị Oanh", "KTPM02", 8.0, 8.5, 8.0, 1],
+  ["SV036", "Dương Văn Phúc", "CNTT01", 3.5, 3.0, 3.0, 12],
+  ["SV037", "Lý Thị Quỳnh", "CNTT02", 9.0, 9.0, 8.5, 0],
+  ["SV038", "Trịnh Minh Tâm", "KTPM01", 5.5, 6.0, 6.0, 2],
+  ["SV039", "Mai Văn Toàn", "KTPM02", 6.0, 7.0, 7.5, 3],
+  ["SV040", "Hồ Thị Vân", "KTPM02", 8.5, 7.5, 9.0, 0],
+];
+
+(function checkConfig() {
+  const sum = Object.values(CONFIG.TRONG_SO).reduce((s, w) => s + Math.round(w * 100), 0);
+  if (sum !== 100) throw new Error('Tổng trọng số phải bằng 1.0');
+  const n = CONFIG.THANG_XEP_LOAI.map(x => x[0]);
+  if (n.some((v, i) => i && v > n[i - 1])) throw new Error('Thang xếp loại phải giảm dần');
+})();
+
+/* ============================ KIỂM TRA DỮ LIỆU ============================ */
+const isBlank = v => v === null || v === undefined || (typeof v === 'number' && Number.isNaN(v)) ||
+  (typeof v === 'string' && v.trim() === '');
+const NUM_RE = /^[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/;
+const shown = v => String(v).trim();
+
+function toNumber(v) {
+  if (typeof v === 'boolean') return null;
+  if (typeof v === 'number') return Number.isFinite(v) ? v : null;
+  let t = String(v).trim().replace(/\s+/g, '');
+  if ((t.match(/,/g) || []).length === 1 && !t.includes('.')) t = t.replace(',', '.'); // 8,5 -> 8.5
+  if (!NUM_RE.test(t)) return null;
+  const n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+
+function parseScore(v, label) {
+  if (isBlank(v)) return { error: `${label} không được để trống.` };
+  const n = toNumber(v);
+  if (n === null) return { error: `${label} phải là số (ví dụ: 7.5) — đang nhập '${shown(v)}'.` };
+  if (n < CONFIG.DIEM_MIN) return { error: `${label} không được âm — đang nhập ${shown(v)}.` };
+  if (n > CONFIG.DIEM_MAX) return { error: `${label} không được lớn hơn ${CONFIG.DIEM_MAX} — đang nhập ${shown(v)}.` };
+  return { value: n };
+}
+
+function parseAbsences(v, label = 'Số buổi vắng') {
+  if (isBlank(v)) return { error: `${label} không được để trống.` };
+  const n = toNumber(v);
+  if (n === null) return { error: `${label} phải là số nguyên (ví dụ: 3) — đang nhập '${shown(v)}'.` };
+  if (!Number.isInteger(n)) return { error: `${label} phải là số nguyên, không có phần thập phân — đang nhập ${shown(v)}.` };
+  if (n < 0) return { error: `${label} không được âm — đang nhập ${n}.` };
+  if (n > CONFIG.TONG_SO_BUOI) return { error: `${label} không được lớn hơn tổng số buổi học (${CONFIG.TONG_SO_BUOI}) — đang nhập ${n}.` };
+  return { value: n };
+}
+
+const normalizeMaSo = v => isBlank(v) ? '' : String(v).trim().toUpperCase();
+
+function parseMaSo(v, existing) {
+  if (isBlank(v)) return { error: 'Mã số không được để trống.' };
+  const ma = normalizeMaSo(v);
+  if (!CONFIG.MA_SO_PATTERN.test(ma))
+    return { error: `Mã số chỉ gồm chữ cái không dấu, chữ số, '-' hoặc '_' (tối đa 20 ký tự) — đang nhập '${shown(v)}'.` };
+  if (existing && new Set([...existing].map(normalizeMaSo)).has(ma))
+    return { error: `Mã số ${ma} đã tồn tại, vui lòng nhập mã khác.` };
+  return { value: ma };
+}
+
+function parseHoTen(v) {
+  if (isBlank(v)) return { error: 'Họ tên không được để trống.' };
+  const t = String(v).trim().split(/\s+/).join(' ');
+  if (t.length > CONFIG.HO_TEN_MAX) return { error: `Họ tên quá dài (tối đa ${CONFIG.HO_TEN_MAX} ký tự).` };
+  if (/\d/.test(t)) return { error: 'Họ tên không được chứa chữ số.' };
+  return { value: t };
+}
+
+function parseLop(v) {
+  if (isBlank(v)) return { error: 'Lớp không được để trống.' };
+  const t = String(v).trim().split(/\s+/).join(' ').toUpperCase();
+  if (t.length > CONFIG.LOP_MAX) return { error: `Tên lớp quá dài (tối đa ${CONFIG.LOP_MAX} ký tự).` };
+  return { value: t };
+}
+
+/** Kiểm tra toàn bộ một học sinh -> { cleaned, errors: {cột: lỗi} } (errors rỗng = hợp lệ). */
+function checkStudent(data, existingIds) {
+  const cleaned = {}, errors = {};
+  const checks = {
+    ma_so: v => parseMaSo(v, existingIds), ho_ten: parseHoTen, lop: parseLop,
+    diem_chuyen_can: v => parseScore(v, FIELD_LABELS.diem_chuyen_can),
+    diem_giua_ky: v => parseScore(v, FIELD_LABELS.diem_giua_ky),
+    diem_cuoi_ky: v => parseScore(v, FIELD_LABELS.diem_cuoi_ky),
+    so_buoi_vang: v => parseAbsences(v),
+  };
+  for (const f of FIELDS) {
+    const r = checks[f]((data || {})[f]);
+    if (r.error) errors[f] = r.error; else cleaned[f] = r.value;
+  }
+  return { cleaned, errors };
+}
+const hasErrors = e => Object.keys(e).length > 0;
+const formatErrors = e => Object.values(e).map(m => '• ' + m).join('\n');
+
+/** Kiểm tra nhiều dòng (file CSV), phát hiện cả mã trùng trong file. Dòng 1 là tiêu đề. */
+function validateRecords(records) {
+  const seen = new Set(), valid = [], problems = [];
+  records.forEach((rec, i) => {
+    const { cleaned, errors } = checkStudent(rec, seen);
+    if (hasErrors(errors)) problems.push(`Dòng ${i + 2} (${normalizeMaSo(rec.ma_so) || 'chưa có mã'}): ` + Object.values(errors).join(' '));
+    else { valid.push(cleaned); seen.add(cleaned.ma_so); }
+  });
+  return { valid, problems };
+}
+
+/* ============================ QUY TẮC NGHIỆP VỤ ============================ */
+/** Điểm TK = CC×0.1 + GK×0.3 + CK×0.6, làm tròn 2 chữ số (0.5 làm tròn lên).
+    Tính bằng số nguyên để tránh sai số (7.045 -> 7.05, không phải 7.04). */
+function finalScore(cc, gk, ck) {
+  const v = [cc, gk, ck].map(Number);
+  if (v.some(x => !Number.isFinite(x))) return NaN;
+  const w = [CONFIG.TRONG_SO.diem_chuyen_can, CONFIG.TRONG_SO.diem_giua_ky, CONFIG.TRONG_SO.diem_cuoi_ky].map(x => Math.round(x * 100));
+  const total = v.reduce((s, x, i) => s + Math.round(x * 10000) * w[i], 0); // đơn vị 0.000001
+  return Math.floor((total + 5000) / 10000) / 100;
+}
+
+function classify(score) {
+  if (!Number.isFinite(score)) return CHUA_XAC_DINH;
+  for (const [nguong, ten] of CONFIG.THANG_XEP_LOAI) if (score >= nguong) return ten;
+  return XEP_LOAI_ORDER[XEP_LOAI_ORDER.length - 1];
+}
+const isPass = s => Number.isFinite(s) && s >= CONFIG.NGUONG_DAT;
+/** Số buổi vắng tối đa CHƯA bị cảnh báo: 20% × 15 = 3 buổi. */
+const maxAbsences = () => Math.round(CONFIG.TONG_SO_BUOI * CONFIG.NGUONG_CANH_BAO.ti_le_vang_vuot * 1e6) / 1e6;
+const absenceRate = v => Math.round(v / CONFIG.TONG_SO_BUOI * 1000) / 10;
+const pctLabel = x => `${Math.round(x * 100)}%`;
+
+function ruleLabels() {
+  const n = CONFIG.NGUONG_CANH_BAO;
+  return { diem_thap: `Điểm tổng kết < ${n.diem_tong_ket_duoi.toFixed(1)}`, vang_nhieu: `Vắng > ${pctLabel(n.ti_le_vang_vuot)} số buổi` };
+}
+
+/** Các điều kiện cảnh báo bị vi phạm: [{code, detail}] (rỗng = không cảnh báo). */
+function warningRules(rec, final = finalScore(rec.diem_chuyen_can, rec.diem_giua_ky, rec.diem_cuoi_ky)) {
+  const n = CONFIG.NGUONG_CANH_BAO, out = [];
+  if (final < n.diem_tong_ket_duoi)
+    out.push({ code: 'diem_thap', detail: `Điểm tổng kết thấp (${final.toFixed(2)} < ${n.diem_tong_ket_duoi.toFixed(1)})` });
+  if (rec.so_buoi_vang > maxAbsences())
+    out.push({ code: 'vang_nhieu', detail: `Vắng nhiều (${rec.so_buoi_vang}/${CONFIG.TONG_SO_BUOI} buổi = ${absenceRate(rec.so_buoi_vang)}%, vượt ${pctLabel(n.ti_le_vang_vuot)})` });
+  return out;
+}
+
+function enrich(rec) {
+  const diem_tong_ket = finalScore(rec.diem_chuyen_can, rec.diem_giua_ky, rec.diem_cuoi_ky);
+  const rules = warningRules(rec, diem_tong_ket), labels = ruleLabels();
+  return {
+    ...rec, diem_tong_ket, xep_loai: classify(diem_tong_ket), dat: isPass(diem_tong_ket),
+    ti_le_vang: absenceRate(rec.so_buoi_vang), canh_bao: rules.length > 0, so_ly_do: rules.length,
+    ma_quy_tac: rules.map(r => r.code), ly_do: rules.map(r => labels[r.code]), ly_do_chi_tiet: rules.map(r => r.detail).join('; '),
+  };
+}
+
+/** Thống kê tổng hợp; tỉ lệ trả về dạng phần trăm. */
+function statistics(list) {
+  const tong = list.length, scores = list.map(r => r.diem_tong_ket).filter(Number.isFinite);
+  const so_luong = Object.fromEntries(XEP_LOAI_ORDER.map(t => [t, 0]));
+  list.forEach(r => { so_luong[r.xep_loai] = (so_luong[r.xep_loai] || 0) + 1; });
+  const labels = ruleLabels(), theo_ly_do = Object.fromEntries(Object.values(labels).map(l => [l, 0]));
+  list.forEach(r => r.ma_quy_tac.forEach(c => { theo_ly_do[labels[c]] += 1; }));
+  const so_dat = list.filter(r => r.dat).length, so_canh_bao = list.filter(r => r.canh_bao).length;
+  const pct = x => tong ? Math.round(x / tong * 1000) / 10 : 0;
+  // Trung bình làm tròn 0.5 lên, tính bằng số nguyên (phần trăm điểm) để không sai số: 6.685 -> 6.69
+  const cents = scores.reduce((a, b) => a + Math.round(b * 100), 0), k = scores.length;
+  const mean = k ? Math.floor((2 * cents + k) / (2 * k)) / 100 : null;
+  return {
+    tong_so: tong, diem_trung_binh: mean,
+    diem_cao_nhat: scores.length ? Math.max(...scores) : null, diem_thap_nhat: scores.length ? Math.min(...scores) : null,
+    so_luong_xep_loai: so_luong, so_dat, ti_le_dat: pct(so_dat), so_canh_bao, ti_le_canh_bao: pct(so_canh_bao),
+    so_canh_bao_theo_ly_do: theo_ly_do,
+  };
+}
+
+function classStatistics(list) {
+  return classesOf(list).map(lop => {
+    const s = statistics(list.filter(r => r.lop === lop));
+    return { lop, si_so: s.tong_so, diem_tb: s.diem_trung_binh, ti_le_dat: s.ti_le_dat, so_canh_bao: s.so_canh_bao };
+  });
+}
+
+function scoreDistribution(list) {
+  const counts = Array(10).fill(0);
+  list.forEach(r => { if (Number.isFinite(r.diem_tong_ket)) counts[Math.min(Math.floor(r.diem_tong_ket), 9)] += 1; });
+  return counts.map((c, i) => ({ label: `${i}–${i + 1}`, lower: i, value: c }));
+}
+
+/* ============================ DỮ LIỆU (localStorage) ============================ */
+const S = {
+  role: 'gv', page: 'list', students: [], storageOk: true, droppedRows: [],
+  listFilter: { lop: new Set(), loai: new Set(), status: 'all' },
+  warnFilter: { lop: new Set() }, reportScope: 'all',
+  sort: {}, editId: null, editFilter: '', searchKw: '', importResult: null,
+};
+
+function sampleRecords() {
+  return SAMPLE.map(r => Object.fromEntries(FIELDS.map((f, i) => [f, r[i]])));
+}
+
+function loadData() {
+  let stored = null;
+  try { stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); }
+  catch (e) { S.storageOk = false; }
+  if (!Array.isArray(stored)) { S.students = sampleRecords(); persist(); return; }
+  const { valid, problems } = validateRecords(stored);
+  S.students = valid; S.droppedRows = problems;
+}
+
+function persist() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(S.students)); S.storageOk = true; }
+  catch (e) { S.storageOk = false; }
+}
+
+const ids = () => S.students.map(s => s.ma_so);
+const findIndex = ma => S.students.findIndex(s => s.ma_so === normalizeMaSo(ma));
+const enrichedAll = () => S.students.map(enrich);
+
+function addStudent(data) {
+  const { cleaned, errors } = checkStudent(data, ids());
+  if (hasErrors(errors)) return { ok: false, msg: formatErrors(errors) };
+  S.students.push(cleaned); persist();
+  return { ok: true, msg: `Đã thêm học sinh ${cleaned.ma_so} – ${cleaned.ho_ten}.` };
+}
+
+function updateStudent(ma, data) {
+  const idx = findIndex(ma);
+  if (idx < 0) return { ok: false, msg: `Không tìm thấy học sinh có mã ${normalizeMaSo(ma)}.` };
+  const { cleaned, errors } = checkStudent(data, ids().filter((_, i) => i !== idx));
+  if (hasErrors(errors)) return { ok: false, msg: formatErrors(errors) };
+  S.students[idx] = cleaned; persist();
+  const old = normalizeMaSo(ma), doiMa = cleaned.ma_so !== old ? ` (đổi mã ${old} → ${cleaned.ma_so})` : '';
+  return { ok: true, msg: `Đã cập nhật học sinh ${cleaned.ma_so} – ${cleaned.ho_ten}${doiMa}.`, id: cleaned.ma_so };
+}
+
+function deleteStudent(ma) {
+  const idx = findIndex(ma);
+  if (idx < 0) return { ok: false, msg: `Không tìm thấy học sinh có mã ${normalizeMaSo(ma)}.` };
+  const [sv] = S.students.splice(idx, 1); persist();
+  return { ok: true, msg: `Đã xóa học sinh ${sv.ma_so} – ${sv.ho_ten}.` };
+}
+
+function suggestNextId() {
+  const nums = ids().map(m => /^SV(\d+)$/.exec(m)).filter(Boolean).map(m => +m[1]);
+  return 'SV' + String((nums.length ? Math.max(...nums) : 0) + 1).padStart(3, '0');
+}
+
+const removeAccents = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().trim();
+function searchStudents(kw, list) {
+  const key = removeAccents(kw || '').split(/\s+/).join(' ');
+  if (!key) return list.slice();
+  return list.filter(r => removeAccents(r.ma_so).includes(key) || removeAccents(r.ho_ten).split(/\s+/).join(' ').includes(key));
+}
+const classesOf = list => [...new Set(list.map(r => r.lop))].sort((a, b) => a.localeCompare(b, 'vi', { numeric: true }));
+
+/* ============================ CSV ============================ */
+function parseCsv(text) {
+  text = text.replace(/^\ufeff/, '');
+  const firstLine = text.split(/\r?\n/, 1)[0] || '';
+  const sep = firstLine.includes(';') && !firstLine.includes(',') ? ';' : ','; // Excel tiếng Việt hay dùng ;
+  const rows = []; let row = [], field = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) {
+      if (ch === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else q = false; }
+      else field += ch;
+    } else if (ch === '"') q = true;
+    else if (ch === sep) { row.push(field); field = ''; }
+    else if (ch === '\n' || ch === '\r') {
+      if (ch === '\r' && text[i + 1] === '\n') i++;
+      row.push(field); rows.push(row); row = []; field = '';
+    } else field += ch;
+  }
+  if (field !== '' || row.length) { row.push(field); rows.push(row); }
+  return rows.filter(r => !(r.length === 1 && r[0].trim() === ''));
+}
+
+/** Đọc file CSV tải lên -> { valid } hoặc { problems }. Chấp nhận tiêu đề kỹ thuật (ma_so…) hoặc tiếng Việt (Mã số…). */
+function importCsv(text) {
+  const rows = parseCsv(text);
+  if (rows.length < 2) return { problems: ['File không có dòng dữ liệu nào.'] };
+  const alias = {};
+  FIELDS.forEach(f => { alias[f] = f; alias[removeAccents(FIELD_LABELS[f])] = f; });
+  alias[removeAccents('Mã số')] = 'ma_so';
+  const header = rows[0].map(h => alias[h.trim()] || alias[removeAccents(h)] || null);
+  const missing = FIELDS.filter(f => !header.includes(f));
+  if (missing.length) return { problems: ['File thiếu cột: ' + missing.join(', ') + '. Cần đủ: ' + FIELDS.join(', ')] };
+  const records = rows.slice(1).map(r => Object.fromEntries(FIELDS.map(f => [f, r[header.indexOf(f)] ?? ''])));
+  const { valid, problems } = validateRecords(records);
+  return problems.length ? { problems } : { valid };
+}
+
+function toCsv(rows, cols) {
+  const cell = v => { const s = v === null || v === undefined || (typeof v === 'number' && !Number.isFinite(v)) ? '' : String(v);
+    return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+  return '\ufeff' + [cols.map(c => cell(c.label)), ...rows.map(r => cols.map(c => cell(c.get ? c.get(r) : r[c.key])))]
+    .map(line => line.join(',')).join('\r\n') + '\r\n';
+}
+
+function download(filename, text) {
+  const url = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }));
+  const a = Object.assign(document.createElement('a'), { href: url, download: filename });
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
+const RAW_CSV_COLS = FIELDS.map(f => ({ key: f, label: f }));
+const exportCols = keys => keys.map(k => ({
+  key: k, label: k === 'ly_do' ? 'Lý do cảnh báo' : (COLS[k] ? COLS[k].label : FIELD_LABELS[k]),
+  get: k === 'ly_do' ? r => r.ly_do_chi_tiet : k === 'trang_thai' ? r => (r.canh_bao ? 'Cảnh báo' : 'Bình thường')
+    : k === 'diem_tong_ket' ? r => r.diem_tong_ket.toFixed(2) : null,
+}));
+
+/* ============================ TIỆN ÍCH GIAO DIỆN ============================ */
+const $ = sel => document.querySelector(sel);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmtNum = v => Number.isFinite(v) ? String(Math.round(v * 100) / 100) : '';
+const fmt2 = v => Number.isFinite(v) ? v.toFixed(2) : '—';
+
+function flash(kind, msg) {
+  const box = document.createElement('div');
+  box.className = `alert alert-${kind}`;
+  box.innerHTML = `<div class="msg">${esc(msg).replace(/\n/g, '<br>')}</div><button class="x" aria-label="Đóng">×</button>`;
+  box.querySelector('.x').onclick = () => box.remove();
+  $('#flash').appendChild(box);
+  box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+const clearFlash = () => { $('#flash').innerHTML = ''; };
+
+function metric(label, value, help) {
+  return `<div class="metric"><div class="lbl">${esc(label)}${help ? ` <span class="help" tabindex="0" data-tip="${esc(help)}">?</span>` : ''}</div><div class="val">${esc(value)}</div></div>`;
+}
+function pageHeader(title, sub) {
+  return `<div class="page-h"><h2>${title}</h2>${sub ? `<p class="sub">${sub}</p>` : ''}</div>`;
+}
+function chips(group, options, selected) {
+  return `<div class="fchips">${options.map(o => `<button class="fchip" data-chip="${group}" data-val="${esc(o)}" aria-pressed="${selected.has(o)}">${esc(o)}</button>`).join('')}</div>`;
+}
+
+/* ---------- bảng có sắp xếp khi bấm tiêu đề ---------- */
+const COLS = {
+  ma_so: { label: 'Mã số', type: 'text' }, ho_ten: { label: 'Họ tên', type: 'name' }, lop: { label: 'Lớp', type: 'text' },
+  diem_chuyen_can: { label: 'Chuyên cần', type: 'num' }, diem_giua_ky: { label: 'Giữa kỳ', type: 'num' },
+  diem_cuoi_ky: { label: 'Cuối kỳ', type: 'num' }, so_buoi_vang: { label: 'Số buổi vắng', type: 'num' },
+  ti_le_vang: { label: 'Tỉ lệ vắng', type: 'pct' }, diem_tong_ket: { label: 'Điểm tổng kết', type: 'score' },
+  xep_loai: { label: 'Xếp loại', type: 'grade' }, trang_thai: { label: 'Trạng thái', type: 'status' },
+  ly_do: { label: 'Lý do cảnh báo', type: 'chips' },
+};
+const COLS_LIST = ['ma_so', 'ho_ten', 'lop', 'diem_chuyen_can', 'diem_giua_ky', 'diem_cuoi_ky', 'so_buoi_vang', 'diem_tong_ket', 'xep_loai', 'trang_thai'];
+const COLS_WARN = ['ma_so', 'ho_ten', 'lop', 'diem_tong_ket', 'so_buoi_vang', 'ti_le_vang', 'xep_loai', 'ly_do'];
+const TABLES = {};
+
+function sortValue(r, key) {
+  if (key === 'trang_thai') return r.canh_bao ? 1 : 0;
+  if (key === 'xep_loai') return XEP_LOAI_ORDER.indexOf(r.xep_loai);
+  if (key === 'ly_do') return r.so_ly_do;
+  return r[key];
+}
+function compare(a, b, key) {
+  if (key === 'ho_ten') { // sắp theo TÊN (từ cuối) như sổ điểm Việt Nam
+    const n = s => { const p = s.split(' '); return p[p.length - 1] + ' ' + s; };
+    return n(a.ho_ten).localeCompare(n(b.ho_ten), 'vi');
+  }
+  const x = sortValue(a, key), y = sortValue(b, key);
+  return typeof x === 'string' ? x.localeCompare(y, 'vi', { numeric: true }) : x - y;
+}
+function cell(type, r, key) {
+  const v = r[key];
+  switch (type) {
+    case 'num': return fmtNum(v);
+    case 'score': return fmt2(v);
+    case 'pct': return Number.isFinite(v) ? `${Math.round(v)}%` : '';
+    case 'status': return r.canh_bao ? '<span class="badge b-warn">⚠ Cảnh báo</span>' : '<span class="badge b-ok">✓ Bình thường</span>';
+    case 'chips': return v.map(t => `<span class="badge b-chip">${esc(t)}</span>`).join('');
+    default: return esc(v);
+  }
+}
+function mountTable(key, rows, colKeys) { TABLES[key] = { rows, colKeys }; drawTable(key); }
+function drawTable(key) {
+  const { rows, colKeys } = TABLES[key], s = S.sort[key];
+  const data = s ? rows.slice().sort((a, b) => compare(a, b, s.col) * s.dir) : rows;
+  const numeric = t => ['num', 'score', 'pct'].includes(t);
+  const head = colKeys.map(k => {
+    const c = COLS[k], on = s && s.col === k, arrow = on ? (s.dir > 0 ? ' ▲' : ' ▼') : '';
+    return `<th class="${numeric(c.type) ? 'num' : ''}" aria-sort="${on ? (s.dir > 0 ? 'ascending' : 'descending') : 'none'}"><button data-sort-table="${key}" data-col="${k}">${c.label}${arrow}</button></th>`;
+  }).join('');
+  const body = data.length ? data.map(r => `<tr>${colKeys.map(k => `<td class="${numeric(COLS[k].type) ? 'num' : ''}">${cell(COLS[k].type, r, k)}</td>`).join('')}</tr>`).join('')
+    : `<tr><td class="empty" colspan="${colKeys.length}">Không có học sinh nào phù hợp.</td></tr>`;
+  $(`#tbl-${key}`).innerHTML = `<div class="table-wrap"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+}
+
+/* ---------- biểu đồ cột SVG (có tooltip khi rê chuột) ---------- */
+function niceScale(maxV) {
+  if (maxV <= 0) return { max: 1, step: 1 };
+  const raw = maxV / 4, p = 10 ** Math.floor(Math.log10(raw));
+  const step = Math.max(1, [1, 2, 5, 10].map(c => c * p).find(c => c >= raw));
+  return { max: Math.ceil(maxV * 1.12 / step) * step, step };
+}
+function barChart({ items, yMax, yStep, ref, fmt = v => String(v), hideZero = false, aria }) {
+  const W = 520, H = 270, m = { t: 22, r: 10, b: 30, l: 40 }, iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const sc = yMax ? { max: yMax, step: yStep } : niceScale(Math.max(...items.map(d => d.value)));
+  const y = v => m.t + ih - (v / sc.max) * ih, band = iw / items.length, bw = Math.min(46, band * 0.62);
+  let g = '';
+  for (let t = 0; t <= sc.max + 1e-9; t += sc.step) {
+    g += `<line class="${t === 0 ? 'ch-base' : 'ch-grid'}" x1="${m.l}" x2="${W - m.r}" y1="${y(t)}" y2="${y(t)}"/>`;
+    g += `<text class="ch-axis" x="${m.l - 8}" y="${y(t) + 4}" text-anchor="end">${fmtNum(t)}</text>`;
+  }
+  items.forEach((d, i) => {
+    const cx = m.l + band * i + band / 2, x = cx - bw / 2, top = y(d.value), h = m.t + ih - top, r = Math.min(4, h);
+    const path = h > 0 ? `M${x},${m.t + ih} V${top + r} Q${x},${top} ${x + r},${top} H${x + bw - r} Q${x + bw},${top} ${x + bw},${top + r} V${m.t + ih} Z` : '';
+    g += `<g class="bar-g">${path ? `<path class="bar ${d.cls || 'fill-blue'}" d="${path}"/>` : ''}`;
+    if (!(hideZero && d.value === 0)) g += `<text class="ch-val" x="${cx}" y="${top - 6}" text-anchor="middle">${esc(fmt(d.value))}</text>`;
+    g += `<text class="ch-axis" x="${cx}" y="${H - 10}" text-anchor="middle">${esc(d.label)}</text>`;
+    g += `<rect x="${m.l + band * i}" y="${m.t}" width="${band}" height="${ih}" fill="transparent" data-tip="${esc(d.tip || `${d.label}: ${fmt(d.value)}`)}"/></g>`;
+  });
+  if (ref) g += `<line class="ch-ref" x1="${m.l}" x2="${W - m.r}" y1="${y(ref)}" y2="${y(ref)}"/>`;
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(aria)}">${g}</svg>`;
+}
+
+/* ---------- form nhập học sinh (kiểm tra ngay khi rời ô) ---------- */
+function formHtml(prefix, values = {}) {
+  const w = CONFIG.TRONG_SO, ph = {
+    ma_so: `VD: ${suggestNextId()}`, ho_ten: 'VD: Nguyễn Văn A', lop: 'VD: CNTT01', diem_chuyen_can: '0 – 10, VD: 8.5',
+    diem_giua_ky: '0 – 10, VD: 7', diem_cuoi_ky: '0 – 10, VD: 6.5', so_buoi_vang: `0 – ${CONFIG.TONG_SO_BUOI}, VD: 2`,
+  };
+  const hint = {
+    ma_so: 'Chữ không dấu, số, - hoặc _', lop: 'Có: ' + classesOf(S.students).join(', '),
+    diem_chuyen_can: `Trọng số ${pctLabel(w.diem_chuyen_can)} · gõ 8,5 hay 8.5 đều được`, diem_giua_ky: `Trọng số ${pctLabel(w.diem_giua_ky)}`,
+    diem_cuoi_ky: `Trọng số ${pctLabel(w.diem_cuoi_ky)}`, so_buoi_vang: `Vắng quá ${maxAbsences()}/${CONFIG.TONG_SO_BUOI} buổi sẽ bị cảnh báo`,
+  };
+  const field = f => `<div class="field"><label for="${prefix}-${f}">${FIELD_LABELS[f]} *</label>
+    <input type="text" id="${prefix}-${f}" data-field="${f}" value="${esc(values[f] ?? '')}" placeholder="${esc(ph[f])}" autocomplete="off" aria-describedby="${prefix}-${f}-err">
+    ${hint[f] ? `<div class="hint">${esc(hint[f])}</div>` : ''}<div class="err" id="${prefix}-${f}-err" hidden></div></div>`;
+  return `<div class="form-grid g3">${['ma_so', 'ho_ten', 'lop'].map(field).join('')}</div>
+    <div class="form-grid g4">${[...SCORE_FIELDS, 'so_buoi_vang'].map(field).join('')}</div>
+    <div class="preview" id="${prefix}-preview"></div>`;
+}
+
+function bindForm(prefix, existingIds, onEnter) {
+  const st = { touched: new Set(), attempted: false };
+  const input = f => $(`#${prefix}-${f}`);
+  const read = () => Object.fromEntries(FIELDS.map(f => [f, input(f).value]));
+  function update() {
+    const { cleaned, errors } = checkStudent(read(), existingIds());
+    FIELDS.forEach(f => {
+      const show = !!errors[f] && (st.attempted || (st.touched.has(f) && !isBlank(input(f).value)));
+      const el = $(`#${prefix}-${f}-err`);
+      el.hidden = !show; el.textContent = show ? '⚠ ' + errors[f] : '';
+      input(f).classList.toggle('invalid', show); input(f).setAttribute('aria-invalid', show);
+    });
+    $(`#${prefix}-preview`).innerHTML = previewHtml(cleaned, errors);
+    return { cleaned, errors };
+  }
+  FIELDS.forEach(f => {
+    input(f).addEventListener('blur', () => { st.touched.add(f); update(); });
+    input(f).addEventListener('input', update);
+    input(f).addEventListener('keydown', e => { if (e.key === 'Enter') { st.touched.add(f); onEnter(); } });
+  });
+  update();
+  return { st, read, update, reset() { FIELDS.forEach(f => { input(f).value = ''; }); st.touched.clear(); st.attempted = false; update(); input('ma_so').focus(); } };
+}
+
+function previewHtml(cleaned, errors) {
+  const head = '<b>Xem trước kết quả</b>';
+  if ([...SCORE_FIELDS, 'so_buoi_vang'].some(f => errors[f])) return `${head}<p class="caption">Nhập đủ 3 cột điểm và số buổi vắng hợp lệ để xem trước.</p>`;
+  const r = enrich({ ...cleaned });
+  return `${head}<div class="metrics">${metric('Điểm tổng kết', fmt2(r.diem_tong_ket))}${metric('Xếp loại', r.xep_loai)}${metric('Trạng thái', r.canh_bao ? '⚠ Cảnh báo' : '✓ Bình thường')}</div>
+    ${r.canh_bao ? `<div class="alert alert-warning" style="margin:8px 0 0"><div class="msg">Học sinh này sẽ bị cảnh báo: ${esc(r.ly_do_chi_tiet)}</div></div>` : ''}`;
+}
+
+/* ============================ TRANG GIÁO VIÊN ============================ */
+function pageList(el) {
+  const all = enrichedAll(), f = S.listFilter;
+  let view = all.filter(r => (!f.lop.size || f.lop.has(r.lop)) && (!f.loai.size || f.loai.has(r.xep_loai)) &&
+    (f.status === 'all' || (f.status === 'warn' ? r.canh_bao : !r.canh_bao)));
+  view.sort((a, b) => a.ma_so.localeCompare(b.ma_so, 'vi', { numeric: true }));
+  el.innerHTML = pageHeader('📋 Danh sách học sinh') + `
+    <div class="filters">
+      <div class="fgroup"><div class="label">Lớp</div>${chips('lop', classesOf(all), f.lop)}</div>
+      <div class="fgroup"><div class="label">Xếp loại</div>${chips('loai', XEP_LOAI_ORDER, f.loai)}</div>
+      <div class="fgroup"><div class="label">Trạng thái</div><select id="list-status">
+        <option value="all">Tất cả</option><option value="warn">Chỉ học sinh bị cảnh báo</option><option value="ok">Chỉ học sinh bình thường</option></select></div>
+    </div>
+    <p class="caption">Hiển thị ${view.length}/${all.length} học sinh · bấm tiêu đề cột để sắp xếp${f.lop.size || f.loai.size ? ' · bấm lại nút lọc để bỏ chọn' : ''}</p>
+    <div id="tbl-list"></div>
+    <div class="actions"><button class="btn" id="export-view">⬇️ Xuất bảng đang xem (CSV)</button></div>
+    <details class="panel" id="data-panel" ${S.importResult ? 'open' : ''}><summary>🗂️ Sao lưu / Nhập / Khôi phục dữ liệu</summary><div class="inner">
+      <div class="alert alert-info"><div class="msg">Dữ liệu được lưu <b>trong trình duyệt này</b> (máy khác, trình duyệt khác sẽ không thấy). Hãy tải file sao lưu sau mỗi buổi nhập điểm.</div></div>
+      <div class="cols3">
+        <div class="box"><b>Sao lưu</b><p class="caption">Tải toàn bộ dữ liệu ra file CSV (mở được bằng Excel).</p><button class="btn" id="backup">⬇️ Tải students.csv</button></div>
+        <div class="box"><b>Nhập từ file CSV</b> (thay thế toàn bộ)<p class="caption">File cần đủ 7 cột. Có dòng sai thì không nhập gì.</p>
+          <input type="file" id="import-file" accept=".csv,text/csv"><div id="import-result"></div></div>
+        <div class="box"><b>Khôi phục dữ liệu mẫu</b><p class="caption">Đưa về 40 học sinh mẫu ban đầu.</p>
+          <label class="check"><input type="checkbox" id="reset-confirm"> Tôi hiểu dữ liệu hiện tại sẽ bị ghi đè</label>
+          <button class="btn btn-danger" id="reset">♻️ Khôi phục</button></div>
+      </div></div></details>`;
+  $('#list-status').value = f.status;
+  mountTable('list', view, COLS_LIST);
+  el.querySelectorAll('[data-chip]').forEach(b => b.onclick = () => {
+    const set = f[b.dataset.chip]; set.has(b.dataset.val) ? set.delete(b.dataset.val) : set.add(b.dataset.val); render();
+  });
+  $('#list-status').onchange = e => { f.status = e.target.value; render(); };
+  $('#export-view').onclick = () => download('danh_sach_hoc_sinh.csv', toCsv(TABLES.list.rows, exportCols(COLS_LIST)));
+  $('#backup').onclick = () => download('students.csv', toCsv(S.students, RAW_CSV_COLS));
+  $('#reset').onclick = () => {
+    if (!$('#reset-confirm').checked) return flash('warning', 'Hãy tích ô xác nhận trước khi khôi phục dữ liệu mẫu.');
+    S.students = sampleRecords(); persist(); S.droppedRows = []; render();
+    flash('success', `Đã khôi phục dữ liệu mẫu (${S.students.length} học sinh).`);
+  };
+  $('#import-file').onchange = e => {
+    const file = e.target.files[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => { S.importResult = importCsv(String(reader.result)); showImport(); };
+    reader.readAsText(file, 'utf-8');
+  };
+  showImport();
+}
+
+function showImport() {
+  const box = $('#import-result'), r = S.importResult;
+  if (!box || !r) return;
+  if (r.problems) {
+    box.innerHTML = `<div class="alert alert-error" style="margin-top:10px"><div class="msg">File có ${r.problems.length} lỗi — <b>chưa nhập dữ liệu</b>:<ul class="errs">${r.problems.slice(0, 30).map(p => `<li>${esc(p)}</li>`).join('')}</ul>${r.problems.length > 30 ? `… và ${r.problems.length - 30} lỗi khác.` : ''}</div></div>`;
+  } else {
+    box.innerHTML = `<div class="alert alert-success" style="margin-top:10px"><div class="msg">File hợp lệ: ${r.valid.length} học sinh.</div></div><button class="btn btn-primary" id="import-apply">Thay thế dữ liệu hiện tại</button>`;
+    $('#import-apply').onclick = () => {
+      S.students = r.valid; persist(); S.importResult = null; S.droppedRows = []; render();
+      flash('success', `Đã nhập ${r.valid.length} học sinh từ file CSV.`);
+    };
+  }
+}
+
+function pageAdd(el) {
+  el.innerHTML = pageHeader('➕ Thêm học sinh', 'Điền đủ các ô có dấu *. Lỗi hiện ngay khi rời ô; dữ liệu sai sẽ không được lưu.') +
+    formHtml('add') + `<div class="actions"><button class="btn btn-primary" id="add-save">💾 Lưu học sinh</button><button class="btn" id="add-clear">Nhập lại</button></div>`;
+  const form = bindForm('add', ids, save);
+  function save() {
+    const res = addStudent(form.read());
+    clearFlash();
+    if (res.ok) { flash('success', res.msg); form.reset(); }
+    else { form.st.attempted = true; form.update(); flash('error', 'Chưa lưu được, vui lòng sửa các lỗi sau rồi nhập lại:\n' + res.msg); }
+  }
+  $('#add-save').onclick = save;
+  $('#add-clear').onclick = () => form.reset();
+}
+
+function pageEdit(el) {
+  if (!S.students.length) { el.innerHTML = pageHeader('✏️ Sửa / Xóa học sinh') + '<p>Chưa có học sinh nào để sửa.</p>'; return; }
+  const sorted = S.students.slice().sort((a, b) => a.ma_so.localeCompare(b.ma_so, 'vi', { numeric: true }));
+  if (findIndex(S.editId) < 0) S.editId = sorted[0].ma_so;
+  const rec = S.students[findIndex(S.editId)], label = r => `${r.ma_so} – ${r.ho_ten} (${r.lop})`;
+  const options = kw => sorted.filter(r => !kw || removeAccents(label(r)).includes(removeAccents(kw)))
+    .map(r => `<option value="${esc(r.ma_so)}" ${r.ma_so === S.editId ? 'selected' : ''}>${esc(label(r))}</option>`).join('');
+  el.innerHTML = pageHeader('✏️ Sửa / Xóa học sinh') + `
+    <div class="picker"><div><label class="label" for="edit-filter">Lọc nhanh</label><input type="search" id="edit-filter" placeholder="Gõ mã hoặc tên…" value="${esc(S.editFilter)}"></div>
+      <div><label class="label" for="edit-select">Chọn học sinh</label><select id="edit-select">${options(S.editFilter)}</select></div></div>
+    ${formHtml('edit', rec)}
+    <div class="actions"><button class="btn btn-primary" id="edit-save">💾 Cập nhật</button></div>
+    <div class="panel" style="padding:14px 16px"><b>Xóa học sinh:</b> ${esc(label(rec))}
+      <label class="check"><input type="checkbox" id="del-confirm"> Tôi xác nhận muốn xóa học sinh này (không thể hoàn tác)</label>
+      <button class="btn btn-danger" id="del">🗑️ Xóa học sinh</button></div>`;
+  const form = bindForm('edit', () => ids().filter(i => i !== S.editId), save);
+  function save() {
+    const res = updateStudent(S.editId, form.read());
+    clearFlash();
+    if (res.ok) { S.editId = res.id; render(); flash('success', res.msg); }
+    else { form.st.attempted = true; form.update(); flash('error', 'Chưa cập nhật được, vui lòng sửa các lỗi sau rồi nhập lại:\n' + res.msg); }
+  }
+  $('#edit-select').onchange = e => { S.editId = e.target.value; clearFlash(); render(); };
+  $('#edit-filter').oninput = e => {
+    S.editFilter = e.target.value; $('#edit-select').innerHTML = options(S.editFilter);
+    const first = $('#edit-select').value;
+    if (first && first !== S.editId) { S.editId = first; render(); $('#edit-filter').focus(); const v = $('#edit-filter').value; $('#edit-filter').setSelectionRange(v.length, v.length); }
+  };
+  $('#edit-save').onclick = save;
+  $('#del').onclick = () => {
+    clearFlash();
+    if (!$('#del-confirm').checked) return flash('warning', 'Hãy tích ô xác nhận trước khi xóa.');
+    const res = deleteStudent(S.editId); S.editId = null; S.editFilter = ''; render(); flash(res.ok ? 'success' : 'error', res.msg);
+  };
+}
+
+function pageSearch(el) {
+  el.innerHTML = pageHeader('🔍 Tìm kiếm', 'Tìm theo mã số hoặc họ tên — có thể gõ không dấu, chỉ cần một phần tên.') +
+    `<input type="search" class="search-box" id="kw" placeholder="VD: SV01, nguyen, Bình …" value="${esc(S.searchKw)}" autofocus>
+     <div id="search-out"></div>`;
+  const run = () => {
+    S.searchKw = $('#kw').value;
+    if (!S.searchKw.trim()) { $('#search-out').innerHTML = '<p class="caption">Kết quả hiện ngay khi bạn gõ.</p>'; return; }
+    const res = searchStudents(S.searchKw, enrichedAll());
+    if (!res.length) { $('#search-out').innerHTML = `<div class="alert alert-warning" style="margin-top:14px"><div class="msg">Không tìm thấy học sinh nào khớp với “${esc(S.searchKw.trim())}”.</div></div>`; return; }
+    $('#search-out').innerHTML = `<p>Tìm thấy <b>${res.length}</b> học sinh</p><div id="tbl-search"></div>`;
+    mountTable('search', res, [...COLS_LIST, 'ly_do']);
+  };
+  $('#kw').oninput = run; run(); $('#kw').focus();
+}
+
+/* ============================ TRANG NHÀ QUẢN LÝ ============================ */
+function pageReport(el) {
+  const all = enrichedAll(), classes = classesOf(all);
+  if (S.reportScope !== 'all' && !classes.includes(S.reportScope)) S.reportScope = 'all';
+  const scope = S.reportScope === 'all' ? all : all.filter(r => r.lop === S.reportScope), s = statistics(scope);
+  const head = pageHeader('📊 Báo cáo tổng hợp') + `<div class="filters" style="margin-bottom:16px"><div class="fgroup"><label class="label" for="scope">Phạm vi báo cáo</label>
+    <select id="scope"><option value="all">Tất cả lớp</option>${classes.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('')}</select></div></div>`;
+  if (!s.tong_so) { el.innerHTML = head + '<p>Chưa có dữ liệu học sinh.</p>'; $('#scope').value = S.reportScope; $('#scope').onchange = e => { S.reportScope = e.target.value; render(); }; return; }
+  const dat = `Đạt (≥ ${CONFIG.NGUONG_DAT.toFixed(1)})`, chua = `Chưa đạt (< ${CONFIG.NGUONG_DAT.toFixed(1)})`;
+  let html = head + `<div class="metrics">
+      ${metric('Tổng số học sinh', s.tong_so)}${metric('Điểm TB', fmt2(s.diem_trung_binh), 'Trung bình điểm tổng kết')}
+      ${metric('Số học sinh đạt', s.so_dat, `Điểm tổng kết ≥ ${CONFIG.NGUONG_DAT.toFixed(1)}`)}${metric('Tỉ lệ đạt', s.ti_le_dat.toFixed(1) + '%')}
+      ${metric('Bị cảnh báo', s.so_canh_bao, 'Vi phạm ít nhất 1 điều kiện cảnh báo')}${metric('Tỉ lệ cảnh báo', s.ti_le_canh_bao.toFixed(1) + '%')}</div>
+    <p class="caption">Điểm tổng kết cao nhất: <b>${fmt2(s.diem_cao_nhat)}</b> · thấp nhất: <b>${fmt2(s.diem_thap_nhat)}</b></p>
+    <div class="charts">
+      <div class="card"><h3>Số học sinh theo xếp loại</h3>${barChart({
+        items: XEP_LOAI_ORDER.map(t => ({ label: t, value: s.so_luong_xep_loai[t] || 0, tip: `${t}: ${s.so_luong_xep_loai[t] || 0} học sinh` })),
+        aria: 'Biểu đồ cột số học sinh theo xếp loại' })}</div>
+      <div class="card"><h3>Phân bố điểm tổng kết</h3><div class="legend"><span><i class="sw-red"></i>${chua}</span><span><i class="sw-blue"></i>${dat}</span></div>${barChart({
+        items: scoreDistribution(scope).map(d => ({ ...d, cls: d.lower >= CONFIG.NGUONG_DAT ? 'fill-blue' : 'fill-red',
+          tip: `Điểm ${d.label}: ${d.value} học sinh · ${d.lower >= CONFIG.NGUONG_DAT ? 'Đạt' : 'Chưa đạt'}` })),
+        hideZero: true, aria: 'Biểu đồ cột phân bố điểm tổng kết' })}</div>`;
+  if (S.reportScope === 'all') {
+    const cs = classStatistics(all);
+    html += `<div class="card"><h3>Điểm trung bình theo lớp</h3>${barChart({
+        items: cs.map(c => ({ label: c.lop, value: c.diem_tb, tip: `${c.lop}: điểm TB ${fmt2(c.diem_tb)}` })),
+        yMax: 10, yStep: 2, ref: CONFIG.NGUONG_DAT, fmt: fmt2, aria: 'Biểu đồ cột điểm trung bình theo lớp' })}
+        <p class="caption">Đường nét đứt: ngưỡng đạt ${CONFIG.NGUONG_DAT.toFixed(1)}</p></div>
+      <div class="card"><h3>Số học sinh bị cảnh báo theo lớp</h3>${barChart({
+        items: cs.map(c => ({ label: c.lop, value: c.so_canh_bao, cls: 'fill-red', tip: `${c.lop}: ${c.so_canh_bao}/${c.si_so} học sinh bị cảnh báo` })),
+        aria: 'Biểu đồ cột số học sinh bị cảnh báo theo lớp' })}</div></div>
+      <div class="section"><h3>Bảng thống kê theo lớp</h3><div class="table-wrap"><table><thead><tr><th><span>Lớp</span></th><th class="num"><span>Sĩ số</span></th><th class="num"><span>Điểm TB</span></th><th class="num"><span>Tỉ lệ đạt</span></th><th class="num"><span>Số cảnh báo</span></th></tr></thead><tbody>
+      ${cs.map(c => `<tr><td>${esc(c.lop)}</td><td class="num">${c.si_so}</td><td class="num">${fmt2(c.diem_tb)}</td><td class="num">${c.ti_le_dat.toFixed(1)}%</td><td class="num">${c.so_canh_bao}</td></tr>`).join('')}
+      </tbody></table></div></div>`;
+  } else html += '</div>';
+  el.innerHTML = html;
+  $('#scope').value = S.reportScope;
+  $('#scope').onchange = e => { S.reportScope = e.target.value; render(); };
+}
+
+function pageWarning(el) {
+  const all = enrichedAll(), f = S.warnFilter, n = CONFIG.NGUONG_CANH_BAO;
+  const scope = f.lop.size ? all.filter(r => f.lop.has(r.lop)) : all, s = statistics(scope);
+  const warned = scope.filter(r => r.canh_bao).sort((a, b) => b.so_ly_do - a.so_ly_do || a.diem_tong_ket - b.diem_tong_ket);
+  const reasons = Object.entries(s.so_canh_bao_theo_ly_do);
+  el.innerHTML = pageHeader('⚠️ Danh sách cảnh báo',
+    `Học sinh bị cảnh báo khi điểm tổng kết &lt; ${n.diem_tong_ket_duoi.toFixed(1)} <b>hoặc</b> vắng quá ${pctLabel(n.ti_le_vang_vuot)} tổng số buổi (trên ${maxAbsences()}/${CONFIG.TONG_SO_BUOI} buổi).`) + `
+    <div class="filters" style="margin-bottom:16px"><div class="fgroup"><div class="label">Lọc theo lớp</div>${chips('lop', classesOf(all), f.lop)}</div></div>
+    <div class="metrics">${metric('Số học sinh bị cảnh báo', `${s.so_canh_bao}/${s.tong_so}`)}${metric('Tỉ lệ cảnh báo', s.ti_le_canh_bao.toFixed(1) + '%')}
+      ${reasons.map(([l, c]) => metric('Do ' + l.toLowerCase(), c)).join('')}</div>
+    <div class="section">${warned.length ? '<div id="tbl-warn"></div><div class="actions"><button class="btn" id="export-warn">⬇️ Xuất danh sách cảnh báo (CSV)</button></div>'
+      : '<div class="alert alert-success"><div class="msg">Không có học sinh nào bị cảnh báo. 🎉</div></div>'}</div>`;
+  if (warned.length) {
+    mountTable('warn', warned, COLS_WARN);
+    $('#export-warn').onclick = () => download('danh_sach_canh_bao.csv',
+      toCsv(TABLES.warn.rows, exportCols(['ma_so', 'ho_ten', 'lop', 'diem_chuyen_can', 'diem_giua_ky', 'diem_cuoi_ky', 'so_buoi_vang', 'ti_le_vang', 'diem_tong_ket', 'xep_loai', 'ly_do'])));
+  }
+  el.querySelectorAll('[data-chip]').forEach(b => b.onclick = () => {
+    f.lop.has(b.dataset.val) ? f.lop.delete(b.dataset.val) : f.lop.add(b.dataset.val); render();
+  });
+}
+
+/* ============================ ĐIỀU HƯỚNG ============================ */
+const ROLES = {
+  gv: { name: '👩‍🏫 Giáo viên', desc: 'Nhập và cập nhật điểm', pages: [['list', '📋 Danh sách học sinh', pageList], ['add', '➕ Thêm học sinh', pageAdd], ['edit', '✏️ Sửa / Xóa học sinh', pageEdit], ['search', '🔍 Tìm kiếm', pageSearch]] },
+  ql: { name: '📈 Nhà quản lý', desc: 'Xem báo cáo và danh sách cảnh báo', pages: [['report', '📊 Báo cáo tổng hợp', pageReport], ['warn', '⚠️ Danh sách cảnh báo', pageWarning]] },
+};
+
+function renderSidebar() {
+  $('#roles').innerHTML = Object.entries(ROLES).map(([id, r]) =>
+    `<button class="role-card" data-role="${id}" aria-pressed="${S.role === id}"><b>${r.name}</b><span>${r.desc}</span></button>`).join('');
+  $('#roles').querySelectorAll('[data-role]').forEach(b => b.onclick = () => { location.hash = `#${b.dataset.role}/${ROLES[b.dataset.role].pages[0][0]}`; });
+  $('#nav').innerHTML = ROLES[S.role].pages.map(([id, label]) =>
+    `<a class="nav-item" href="#${S.role}/${id}" ${S.page === id ? 'aria-current="page"' : ''}>${label}</a>`).join('');
+  const w = CONFIG.TRONG_SO, n = CONFIG.NGUONG_CANH_BAO, t = CONFIG.THANG_XEP_LOAI;
+  $('#rules').innerHTML = `<p><b>Điểm tổng kết</b> = Chuyên cần × ${pctLabel(w.diem_chuyen_can)} + Giữa kỳ × ${pctLabel(w.diem_giua_ky)} + Cuối kỳ × ${pctLabel(w.diem_cuoi_ky)}</p>
+    <p><b>Xếp loại:</b> ${t.slice(0, -1).map(([v, l]) => `${l} ≥ ${v}`).join(' · ')} · ${t[t.length - 1][1]} &lt; ${t[t.length - 2][0]}</p>
+    <p><b>Đạt:</b> điểm tổng kết ≥ ${CONFIG.NGUONG_DAT}</p>
+    <p><b>Cảnh báo:</b> điểm tổng kết &lt; ${n.diem_tong_ket_duoi} <b>hoặc</b> vắng &gt; ${pctLabel(n.ti_le_vang_vuot)} tổng số buổi (${CONFIG.TONG_SO_BUOI} buổi → vắng từ ${Math.floor(maxAbsences()) + 1} buổi)</p>`;
+  $('#storage-note').textContent = S.storageOk ? '💾 Dữ liệu lưu trong trình duyệt này' : '⚠️ Trình duyệt không cho lưu — hãy xuất CSV trước khi đóng trang';
+}
+
+function render() {
+  renderSidebar();
+  const page = ROLES[S.role].pages.find(p => p[0] === S.page);
+  const el = $('#page');
+  page[2](el);
+  if (S.droppedRows.length) {
+    el.insertAdjacentHTML('afterbegin', `<details class="alert alert-warning" style="display:block"><summary>⚠️ ${S.droppedRows.length} dòng dữ liệu đã lưu không hợp lệ nên bị bỏ qua — bấm để xem</summary><ul class="errs">${S.droppedRows.map(p => `<li>${esc(p)}</li>`).join('')}</ul></details>`);
+  }
+  document.title = `${page[1].replace(/^\S+\s/, '')} – Cảnh báo học vụ sớm`;
+}
+
+function route() {
+  const [r, p] = location.hash.replace(/^#/, '').split('/');
+  if (ROLES[r] && ROLES[r].pages.some(x => x[0] === p)) { S.role = r; S.page = p; }
+  else { S.role = 'gv'; S.page = 'list'; }
+  clearFlash(); S.importResult = null; render(); window.scrollTo(0, 0);
+}
+
+/* sắp xếp bảng + tooltip (gắn một lần cho cả trang) */
+document.addEventListener('click', e => {
+  const tt = e.target.closest('[data-tip]'); if (tt) showTip(tt.dataset.tip, e.clientX, e.clientY);
+  const b = e.target.closest('[data-sort-table]'); if (!b) return;
+  const key = b.dataset.sortTable, col = b.dataset.col, cur = S.sort[key];
+  S.sort[key] = { col, dir: cur && cur.col === col ? -cur.dir : (['diem_tong_ket', 'so_buoi_vang', 'ti_le_vang', 'ly_do', 'trang_thai'].includes(col) ? -1 : 1) };
+  drawTable(key);
+});
+const tip = $('#tooltip');
+const showTip = (t, x, y) => { tip.textContent = t; tip.classList.add('on');
+  const w = tip.offsetWidth; tip.style.left = Math.min(x + 14, innerWidth - w - 8) + 'px'; tip.style.top = (y - tip.offsetHeight - 10) + 'px'; };
+document.addEventListener('mousemove', e => { const t = e.target.closest && e.target.closest('[data-tip]'); t ? showTip(t.dataset.tip, e.clientX, e.clientY) : tip.classList.remove('on'); });
+document.addEventListener('focusin', e => { const t = e.target.closest('[data-tip]'); if (t) { const r = t.getBoundingClientRect(); showTip(t.dataset.tip, r.left, r.top); } });
+document.addEventListener('focusout', () => tip.classList.remove('on'));
+window.addEventListener('hashchange', route);
+
+loadData();
+route();
+</script>
+</body>
+</html>
