@@ -2,7 +2,7 @@
 
 Đồ án môn **Kỹ thuật lập trình ứng dụng Python** – **Nhóm 21**
 
-🌐 **Dùng thử trực tuyến:** https://NHOM-21.github.io/nhom21-canh-bao-hoc-vu/
+🌐 **Dùng thử trực tuyến:** https://nguyenhami2302-cyber.github.io/ED2040-Nhom21-FinalProject/
 
 
 ## Thành viên
