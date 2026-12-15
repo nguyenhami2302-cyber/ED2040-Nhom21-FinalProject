@@ -38,3 +38,7 @@
 - Đây là bản web chạy hoàn toàn trên trình duyệt, gồm một file `index.html`, không cần cài đặt.
 - Dữ liệu được lưu trong bộ nhớ của trình duyệt (localStorage): mỗi máy, mỗi trình duyệt có dữ liệu riêng. Dùng nút xuất CSV để sao lưu.
 - Bản đầy đủ viết bằng Python + Streamlit được nộp kèm trong mã nguồn đồ án.
+## Phân công công việc Nhóm 21
+- **Thành viên 1 (Nguyễn Hà Mi):** Lõi tính toán điểm `Decimal`, kiểm tra hợp lệ và lưu trữ dữ liệu an toàn (`src/`, `data/`).
+- **Thành viên 2:** Thiết kế giao diện Streamlit, tìm kiếm không dấu Unicode NFD và biểu đồ thống kê (`app.py`, `.streamlit/`).
+- **Thành viên 3:** Xây dựng bộ 43 kiểm thử tự động Unit Tests, tài liệu hướng dẫn và triển khai GitHub Pages (`tests/`, `docs/`, `web/`).
