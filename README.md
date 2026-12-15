@@ -2,9 +2,8 @@
 
 Đồ án môn **Kỹ thuật lập trình ứng dụng Python** – **Nhóm 21**
 
-🌐 **Dùng thử trực tuyến:** https://TEN-TAI-KHOAN.github.io/nhom21-canh-bao-hoc-vu/
+🌐 **Dùng thử trực tuyến:** https://NHOM-21.github.io/nhom21-canh-bao-hoc-vu/
 
-> Thay `TEN-TAI-KHOAN` bằng tên tài khoản GitHub của nhóm sau khi bật GitHub Pages.
 
 ## Thành viên
 
