@@ -11,7 +11,7 @@
 | Họ tên | MSSV | Nhiệm vụ |
 |---|---|---|
 | Nguyễn Hà Mi (trưởng nhóm) | 202511921 | Quy tắc nghiệp vụ, lõi Python, xử lý CSV, tích hợp |
-| Trịnh Tố Uyên | | Giao diện Streamlit, Git/GitHub, triển khai |
+| Trịnh Tố Uyên |202511947 | Giao diện Streamlit, Git/GitHub, triển khai |
 | Phan Bùi Quỳnh Phương | | Dữ liệu mẫu, kiểm thử, báo cáo |
 
 ## Chức năng
