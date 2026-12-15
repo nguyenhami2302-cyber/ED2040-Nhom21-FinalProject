@@ -1,7 +1,7 @@
 """
 validators.py — Kiểm tra hợp lệ dữ liệu đầu vào (người phụ trách kiểm thử: Phương).
 
-Quy tắc BẮT BUỘC (vi phạm -> trả lỗi tiếng Việt, KHÔNG ghi dữ liệu):
+Quy tắc BẮT BUỘC (vi phạm -> trả lỗi tiếng Việt, không ghi dữ liệu):
   - Mã số: không rỗng, không trùng, chỉ gồm chữ/số/gạch ngang/gạch dưới.
   - Họ tên, Lớp: không rỗng.
   - Điểm chuyên cần / giữa kỳ / cuối kỳ: là số, 0 ≤ điểm ≤ 10, không để trống.
