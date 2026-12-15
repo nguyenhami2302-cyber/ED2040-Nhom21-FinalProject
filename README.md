@@ -12,7 +12,7 @@
 |---|---|---|
 | Nguyễn Hà Mi (trưởng nhóm) | 202511921 | Quy tắc nghiệp vụ, lõi Python, xử lý CSV, tích hợp |
 | Trịnh Tố Uyên |202511947 | Giao diện Streamlit, GitHub, triển khai |
-| Phan Bùi Quỳnh Phương | | Dữ liệu mẫu, kiểm thử, báo cáo |
+| Phan Bùi Quỳnh Phương |202421146 | Dữ liệu mẫu, kiểm thử, báo cáo |
 
 ## Chức năng
 
