@@ -22,7 +22,7 @@
 - Tìm kiếm theo mã số, họ tên (không cần gõ dấu) và lớp
 - Nhập/xuất file CSV
 
-**Nhà quản lý**
+**Nhà quản lí**
 - Báo cáo tổng hợp: điểm trung bình, tỉ lệ đạt, phân bố xếp loại, so sánh giữa các lớp
 - Danh sách học sinh bị cảnh báo học vụ kèm lý do
 
