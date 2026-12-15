@@ -11,7 +11,7 @@
 | Họ tên | MSSV | Nhiệm vụ |
 |---|---|---|
 | Nguyễn Hà Mi (trưởng nhóm) | 202511921 | Quy tắc nghiệp vụ, lõi Python, xử lý CSV, tích hợp |
-| Trịnh Tố Uyên |202511947 | Giao diện Streamlit, Git/GitHub, triển khai |
+| Trịnh Tố Uyên |202511947 | Giao diện Streamlit, GitHub, triển khai |
 | Phan Bùi Quỳnh Phương | | Dữ liệu mẫu, kiểm thử, báo cáo |
 
 ## Chức năng
@@ -22,7 +22,7 @@
 - Tìm kiếm theo mã số, họ tên (không cần gõ dấu) và lớp
 - Nhập/xuất file CSV
 
-**Nhà quản lí**
+**Nhà quản lý**
 - Báo cáo tổng hợp: điểm trung bình, tỉ lệ đạt, phân bố xếp loại, so sánh giữa các lớp
 - Danh sách học sinh bị cảnh báo học vụ kèm lý do
 
