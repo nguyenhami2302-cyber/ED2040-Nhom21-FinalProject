@@ -1,13 +1,13 @@
 """
-app.py — Giao diện Streamlit: Hệ thống quản lý kết quả học tập & cảnh báo học vụ sớm (Nhóm 21).
-Người phụ trách giao diện: Tố Uyên.
+app.py — Giao diện Streamlit: Hệ thống quản lý kết quả học tập và cảnh báo học vụ sớm (Nhóm 21).
+Người phụ trách giao diện: Trịnh Tố Uyên.
 
 Chạy:  streamlit run app.py
 Mọi logic nghiệp vụ nằm trong src/; file này chỉ lo hiển thị và nhận thao tác người dùng.
 
 Vai trò (theo kế hoạch nhóm):
   - Giáo viên  : nhập và cập nhật điểm — danh sách, thêm, sửa/xóa, tìm kiếm học sinh.
-  - Nhà quản lý: xem báo cáo tổng hợp (thống kê + biểu đồ cột) và danh sách cảnh báo.
+  - Nhà quản lí: xem báo cáo tổng hợp (thống kê + biểu đồ cột) và danh sách cảnh báo.
 """
 
 from __future__ import annotations
