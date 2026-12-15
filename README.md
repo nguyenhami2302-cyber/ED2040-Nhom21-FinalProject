@@ -45,6 +45,6 @@
 
 | Thành viên | Nhiệm vụ (Issue) | Sản phẩm thực hiện (PR đã Merge) | File mã nguồn phụ trách giải thích | Minh chứng Review chéo |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Nguyễn Hà Mi** |https://github.com/nguyenhami2302-cyber/ED2040-Nhom21-FinalProject/issues/1| #4 (https://github.com/nguyenhami2302-cyber/ED2040-Nhom21-FinalProject/pull/4) | `src/data_manager.py`, `src/business_logic.py`, `src/validators.py` | Review tại #5 |
+| **1. Nguyễn Hà Mi** |https://github.com/nguyenhami2302-cyber/ED2040-Nhom21-FinalProject/issues/1| #4 (https://github.com/nguyenhami2302-cyber/ED2040-Nhom21-FinalProject/pull/4) | `src/data_manager.py`, `src/business_logic.py`, `src/validators.py` | Review tại #6 |
 | **2. Trịnh Tố Uyên** |https://github.com/nguyenhami2302-cyber/ED2040-Nhom21-FinalProject/issues/2| #5 (https://github.com/nguyenhami2302-cyber/ED2040-Nhom21-FinalProject/pull/5) | `app.py`, `.streamlit/config.toml` | Review tại #4 |
 | **3. Phan Bùi Quỳnh Phương** |https://github.com/nguyenhami2302-cyber/ED2040-Nhom21-FinalProject/issues/3| #6 (https://github.com/nguyenhami2302-cyber/ED2040-Nhom21-FinalProject/pull/6) | `tests/`, `requirements.txt`, `README.md`, `web/` | Review tại #5 |
