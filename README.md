@@ -41,3 +41,10 @@
 - **Thành viên 1 (Nguyễn Hà Mi):** Lõi tính toán điểm `Decimal`, kiểm tra hợp lệ và lưu trữ dữ liệu an toàn (`src/`, `data/`).
 - **Thành viên 2:** Thiết kế giao diện Streamlit, tìm kiếm không dấu Unicode NFD và biểu đồ thống kê (`app.py`, `.streamlit/`).
 - **Thành viên 3:** Xây dựng bộ 43 kiểm thử tự động Unit Tests, tài liệu hướng dẫn và triển khai GitHub Pages (`tests/`, `docs/`, `web/`).
+- ## Minh chứng đóng góp cá nhân (Nhóm 21)
+
+| Thành viên | Nhiệm vụ (Issue) | Sản phẩm thực hiện (PR đã Merge) | File mã nguồn phụ trách giải thích | Minh chứng Review chéo |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Nguyễn Hà Mi** | #1 | #4 (`feature/core-business-logic`) | `src/data_manager.py`, `src/business_logic.py`, `src/validators.py` | Review tại #5 |
+| **2. Trịnh Tố Uyên** | #2 | #5 (`feature/streamlit-ui`) | `app.py`, `.streamlit/config.toml` | Review tại #4 |
+| **3. Phan Bùi Quỳnh Phương** | #3 | #6 (`docs/tests-and-guide`) | `tests/`, `requirements.txt`, `README.md`, `web/` | Review tại #5 |
