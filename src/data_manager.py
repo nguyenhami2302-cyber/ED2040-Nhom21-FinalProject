@@ -7,6 +7,8 @@ Nguyên tắc:
   - Ghi file an toàn: ghi ra file tạm rồi thay thế, tránh hỏng file nếu bị ngắt giữa chừng.
   - File không tồn tại / rỗng -> tự tạo lại từ dữ liệu mẫu (src/sample_data.py).
   - Mã hóa utf-8-sig: mở bằng Excel vẫn hiển thị đúng tiếng Việt.
+  - Mã hóa utf-8-sig: mở bằng Excel vẫn hiển thị đúng tiếng Việt.
+   - Đã hoàn thiện kiểm tra nguyên tử (atomic write) và chuẩn hóa dữ liệu đầu ra cho Nhóm 21.
 """
 
 from __future__ import annotations
