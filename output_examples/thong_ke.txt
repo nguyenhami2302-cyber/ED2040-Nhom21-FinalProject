@@ -1,0 +1,8 @@
+BÁO CÁO TỔNG HỢP – Nhóm 21
+Nguồn dữ liệu: hop_le_40_hoc_sinh.csv
+Tổng số học sinh: 40
+Điểm tổng kết trung bình: 6.65 (cao nhất 10.00, thấp nhất 2.25)
+Số đạt: 30 (75.0%)
+Số bị cảnh báo: 11 (27.5%)
+Xếp loại: Giỏi 13 · Khá 11 · Trung bình 6 · Yếu 10
+Cảnh báo theo lý do: Điểm tổng kết < 4.0: 7 · Vắng > 20% số buổi: 9

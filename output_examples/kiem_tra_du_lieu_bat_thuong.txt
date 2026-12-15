@@ -1,0 +1,48 @@
+$ python main.py check -i sample_data/hop_le_40_hoc_sinh.csv
+✅ File sample_data/hop_le_40_hoc_sinh.csv hợp lệ: 40 học sinh.
+(mã thoát: 0)
+
+$ python main.py check -i sample_data/loi_chi_co_tieu_de.csv
+❌ File sample_data/loi_chi_co_tieu_de.csv KHÔNG hợp lệ (1 lỗi):
+  - File không có dòng dữ liệu nào.
+(mã thoát: 1)
+
+$ python main.py check -i sample_data/loi_file_rong.csv
+❌ File sample_data/loi_file_rong.csv KHÔNG hợp lệ (1 lỗi):
+  - File rỗng (0 byte): sample_data/loi_file_rong.csv
+(mã thoát: 1)
+
+$ python main.py check -i sample_data/loi_gia_tri_10_dong.csv
+❌ File sample_data/loi_gia_tri_10_dong.csv KHÔNG hợp lệ (10 lỗi):
+  - Dòng 3 (SV102): Điểm chuyên cần không được âm — đang nhập -1.
+  - Dòng 4 (SV103): Điểm giữa kỳ không được lớn hơn 10 — đang nhập 10.5.
+  - Dòng 5 (SV104): Điểm giữa kỳ không được để trống.
+  - Dòng 6 (SV105): Số buổi vắng không được âm — đang nhập -3.
+  - Dòng 7 (SV106): Số buổi vắng phải là số nguyên, không có phần thập phân — đang nhập 2.5.
+  - Dòng 8 (SV107): Điểm chuyên cần phải là số (ví dụ: 7.5) — đang nhập 'tám'.
+  - Dòng 9 (chưa có mã): Mã số không được để trống.
+  - Dòng 10 (SV108): Họ tên không được để trống.
+  - Dòng 11 (SV109): Lớp không được để trống.
+  - Dòng 12 (SV101): Mã số SV101 đã tồn tại, vui lòng nhập mã khác.
+(mã thoát: 1)
+
+$ python main.py check -i sample_data/loi_sai_dinh_dang.csv
+❌ File sample_data/loi_sai_dinh_dang.csv KHÔNG hợp lệ (1 lỗi):
+  - Không đọc được file CSV: Error tokenizing data. C error: EOF inside string starting at row 1
+(mã thoát: 1)
+
+$ python main.py check -i sample_data/loi_sai_ma_hoa.csv
+❌ File sample_data/loi_sai_ma_hoa.csv KHÔNG hợp lệ (1 lỗi):
+  - File không ở mã hóa UTF-8.
+(mã thoát: 1)
+
+$ python main.py check -i sample_data/loi_thieu_cot.csv
+❌ File sample_data/loi_thieu_cot.csv KHÔNG hợp lệ (1 lỗi):
+  - File thiếu cột: diem_cuoi_ky, so_buoi_vang. Cần đủ: ma_so, ho_ten, lop, diem_chuyen_can, diem_giua_ky, diem_cuoi_ky, so_buoi_vang
+(mã thoát: 1)
+
+$ python main.py check -i khong_co.csv
+❌ File khong_co.csv KHÔNG hợp lệ (1 lỗi):
+  - Không tìm thấy file: khong_co.csv
+(mã thoát: 1)
+
