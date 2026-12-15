@@ -1,4 +1,4 @@
-"""
+"""# Giao dien ung dung quan ly ket qua hoc tap va canh bao hoc vu Streamlit - Nhom 21
 app.py — Giao diện Streamlit: Hệ thống quản lý kết quả học tập và cảnh báo học vụ sớm (Nhóm 21).
 Người phụ trách giao diện: Trịnh Tố Uyên.
 
