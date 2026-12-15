@@ -43,8 +43,8 @@
 - **Thành viên 3:** Xây dựng bộ 43 kiểm thử tự động Unit Tests, tài liệu hướng dẫn và triển khai GitHub Pages (`tests/`, `docs/`, `web/`).
 - ## Minh chứng đóng góp cá nhân (Nhóm 21)
 
-| Thành viên | Nhiệm vụ (Issue) | Sản phẩm thực hiện (PR đã Merge) | File mã nguồn phụ trách giải thích | Minh chứng Review chéo |
+| Thành viên (MSSV) | Nhiệm vụ (Issue) | Sản phẩm thực hiện (PR đã Merge) | File mã nguồn phụ trách giải thích | Minh chứng Review chéo |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Nguyễn Hà Mi** |https://github.com/nguyenhami2302-cyber/ED2040-Nhom21-FinalProject/issues/1| #4 (https://github.com/nguyenhami2302-cyber/ED2040-Nhom21-FinalProject/pull/4) | `src/data_manager.py`, `src/business_logic.py`, `src/validators.py` | Review tại #6 (https://github.com/nguyenhami2302-cyber/ED2040-Nhom21-FinalProject/pull/6#pullrequestreview-6355360023) |
-| **2. Trịnh Tố Uyên** |https://github.com/nguyenhami2302-cyber/ED2040-Nhom21-FinalProject/issues/2| #5 (https://github.com/nguyenhami2302-cyber/ED2040-Nhom21-FinalProject/pull/5) | `app.py`, `.streamlit/config.toml` | Review tại #4 (https://github.com/nguyenhami2302-cyber/ED2040-Nhom21-FinalProject/pull/4) |
-| **3. Phan Bùi Quỳnh Phương** |https://github.com/nguyenhami2302-cyber/ED2040-Nhom21-FinalProject/issues/3| #6 (https://github.com/nguyenhami2302-cyber/ED2040-Nhom21-FinalProject/pull/6) | `tests/`, `requirements.txt`, `README.md`, `web/` | Review tại #5 (https://github.com/nguyenhami2302-cyber/ED2040-Nhom21-FinalProject/pull/5)|
+| **1. Nguyễn Hà Mi** (202511921) |https://github.com/nguyenhami2302-cyber/ED2040-Nhom21-FinalProject/issues/1| #4 (https://github.com/nguyenhami2302-cyber/ED2040-Nhom21-FinalProject/pull/4) | `src/data_manager.py`, `src/business_logic.py`, `src/validators.py` | Review tại #6 (https://github.com/nguyenhami2302-cyber/ED2040-Nhom21-FinalProject/pull/6#pullrequestreview-6355360023) |
+| **2. Trịnh Tố Uyên** (202511947) |https://github.com/nguyenhami2302-cyber/ED2040-Nhom21-FinalProject/issues/2| #5 (https://github.com/nguyenhami2302-cyber/ED2040-Nhom21-FinalProject/pull/5) | `app.py`, `.streamlit/config.toml` | Review tại #4 (https://github.com/nguyenhami2302-cyber/ED2040-Nhom21-FinalProject/pull/4) |
+| **3. Phan Bùi Quỳnh Phương** (202421146) |https://github.com/nguyenhami2302-cyber/ED2040-Nhom21-FinalProject/issues/3| #6 (https://github.com/nguyenhami2302-cyber/ED2040-Nhom21-FinalProject/pull/6) | `tests/`, `requirements.txt`, `README.md`, `web/` | Review tại #5 (https://github.com/nguyenhami2302-cyber/ED2040-Nhom21-FinalProject/pull/5)|
