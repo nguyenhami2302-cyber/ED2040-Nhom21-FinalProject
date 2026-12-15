@@ -45,6 +45,6 @@
 
 | Thành viên | Nhiệm vụ (Issue) | Sản phẩm thực hiện (PR đã Merge) | File mã nguồn phụ trách giải thích | Minh chứng Review chéo |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Nguyễn Hà Mi** | #1 | #4 (`feature/core-business-logic`) | `src/data_manager.py`, `src/business_logic.py`, `src/validators.py` | Review tại #5 |
+| **1. Nguyễn Hà Mi** |https://github.com/nguyenhami2302-cyber/ED2040-Nhom21-FinalProject/issues/1| #4 (`feature/core-business-logic`) | `src/data_manager.py`, `src/business_logic.py`, `src/validators.py` | Review tại #5 |
 | **2. Trịnh Tố Uyên** | #2 | #5 (`feature/streamlit-ui`) | `app.py`, `.streamlit/config.toml` | Review tại #4 |
 | **3. Phan Bùi Quỳnh Phương** | #3 | #6 (`docs/tests-and-guide`) | `tests/`, `requirements.txt`, `README.md`, `web/` | Review tại #5 |
